@@ -10,6 +10,8 @@
 #include "slh_var.h"
 #include "slh_sys.h"
 
+extern int os_io_seph_cmd_more_time(void);
+
 /* === Internal */
 
 /* helper functions to compute "len = len1 + len2" */
@@ -303,6 +305,7 @@ static size_t slhi_ht_sign(slh_var_t *var, uint8_t *sh, uint8_t *m, uint64_t i_t
 
   for (j = 1; j < prm->d; j++)
   {
+    os_io_seph_cmd_more_time();
     slhi_xmss_pk_from_sig(var, m, i_leaf, sh, m);
     sh += sx_sz;
 
@@ -573,6 +576,7 @@ static size_t slh_sign_digest(slh_var_t *var, uint8_t *sig,
 
   /* SIG_FORS */
   sig_sz = slhi_fors_sign(var, sig, md);
+  os_io_seph_cmd_more_time();
   slhi_fors_pk_from_sig(var, pk_fors, sig, md);
 
   /* SIG_HT */

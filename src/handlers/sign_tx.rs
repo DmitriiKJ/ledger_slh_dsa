@@ -78,7 +78,7 @@ pub fn handler_sign_tx<'a, const N: usize>(
 }
 
 // SLH-DSA signature buffer placed in BSS to avoid consuming heap/stack.
-static mut SIG_BUF: [u8; 5776] = [0u8; 5776];
+static mut SIG_BUF: [u8; 7856] = [0u8; 7856];
 
 fn compute_signature_and_append<'a, const N: usize>(
     mut response: CommandResponse<'a, N>,
@@ -86,7 +86,7 @@ fn compute_signature_and_append<'a, const N: usize>(
 ) -> Result<CommandResponse<'a, N>, AppSW> {
     log::debug!("sign: calling slh_sign");
 
-    let prm = unsafe { slh_dsa_ffi::slh_sha2_custom_params() };
+    let prm = unsafe { slh_dsa_ffi::slh_sha2_128s_params() };
 
     // TODO: derive SK from BIP32 path; this is a hardcoded test SK.
     let sk: [u8; 64] = [
@@ -97,7 +97,7 @@ fn compute_signature_and_append<'a, const N: usize>(
         0xfd, 0x97, 0xe0, 0xb5, 0xc0, 0x2a, 0xb2, 0x14,
     ];
 
-    let sig_buf: &mut [u8; 5776] = unsafe { &mut SIG_BUF };
+    let sig_buf: &mut [u8; 7856] = unsafe { &mut SIG_BUF };
 
     NbglSpinner::new().show("Signing...");
 

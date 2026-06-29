@@ -24,4 +24,16 @@ extern "C" {
     ) -> usize;
 
     pub fn slh_sig_sz(prm: *const SlhParamT) -> usize;
+
+    // sha2_512: single-call SHA-512; md receives 64 bytes.
+    pub fn sha2_512(md: *mut u8, m: *const u8, m_sz: usize);
+
+    pub fn slh_keygen_internal(
+        sk: *mut u8,
+        pk: *mut u8,
+        sk_seed: *const u8,
+        sk_prf: *const u8,
+        pk_seed: *const u8,
+        prm: *const SlhParamT,
+    ) -> i32;
 }

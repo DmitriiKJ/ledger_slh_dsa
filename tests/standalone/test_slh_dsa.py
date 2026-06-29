@@ -99,7 +99,8 @@ send_apdu(0xE0, 0x06, 0x00, 0x80, pack_bip32_path("m/44'/1'/0'/0/0"))
 
 print("Sending message to sign...")
 
-EXPECTED_LEN = 5776
+#5776
+EXPECTED_LEN = 7856
 
 t0 = time.perf_counter()
 for i in range(30):

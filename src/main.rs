@@ -7,6 +7,7 @@ mod app_ui {
     pub mod sign;
 }
 mod handlers {
+    pub mod gen_key;
     pub mod get_version;
     pub mod sign_tx;
 }
@@ -15,6 +16,7 @@ mod slh_dsa_ffi;
 
 use app_ui::menu::ui_menu_main;
 use handlers::{
+    gen_key::handler_gen_key,
     get_version::handler_get_version,
     sign_tx::{handler_sign_tx, TxContext},
 };
@@ -44,6 +46,7 @@ pub enum AppSW {
     TxWrongLength = 0xB004,
     TxSignFail = 0xB008,
     VersionParsingFail = 0xB00A,
+    KeyGenFail = 0xB00B,
     WrongApduLength = StatusWords::BadLen as u16,
     Ok = 0x9000,
 }
@@ -64,6 +67,7 @@ impl From<io::CommError> for AppSW {
 pub enum Instruction {
     GetVersion,
     GetAppName,
+    GenKey,
     SignTx { chunk: u8, more: bool },
 }
 
@@ -74,6 +78,7 @@ impl TryFrom<ApduHeader> for Instruction {
         match (value.ins, value.p1, value.p2) {
             (3, 0, 0) => Ok(Instruction::GetVersion),
             (4, 0, 0) => Ok(Instruction::GetAppName),
+            (7, 0, 0) => Ok(Instruction::GenKey),
             (6, P1_SIGN_TX_START, P2_SIGN_TX_MORE)
             | (6, 1..=P1_SIGN_TX_MAX, P2_SIGN_TX_LAST | P2_SIGN_TX_MORE) => {
                 Ok(Instruction::SignTx {
@@ -81,7 +86,7 @@ impl TryFrom<ApduHeader> for Instruction {
                     more: value.p2 == P2_SIGN_TX_MORE,
                 })
             }
-            (3 | 4 | 6, _, _) => Err(AppSW::WrongP1P2),
+            (3 | 4 | 6 | 7, _, _) => Err(AppSW::WrongP1P2),
             (_, _, _) => Err(AppSW::InsNotSupported),
         }
     }
@@ -139,6 +144,7 @@ fn handle_apdu<'a, const N: usize>(
             Ok(response)
         }
         Instruction::GetVersion => handler_get_version(command),
+        Instruction::GenKey => handler_gen_key(command),
         Instruction::SignTx { chunk, more } => handler_sign_tx(command, *chunk, *more, ctx),
     }
 }

@@ -1,7 +1,7 @@
 [package]
-name = "app-boilerplate-rust"
-version = "1.8.1"
-authors = ["Ledger"]
+name = "app-ledger-slh-dsa"
+version = "0.1.0"
+authors = ["Blockstream Research"]
 edition = "2021"
 
 [dependencies]

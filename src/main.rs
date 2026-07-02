@@ -97,8 +97,10 @@ fn show_home_if_needed<const N: usize>(
     ins: &Instruction,
     tx_ctx: &mut TxContext,
 ) {
-    // Return to home after a completed sign (spinner was shown during signing).
-    if matches!(ins, Instruction::SignTx { .. }) && tx_ctx.finished() {
+    // Return to home after a completed sign or keygen (a spinner was shown meanwhile).
+    if matches!(ins, Instruction::GenKey)
+        || (matches!(ins, Instruction::SignTx { .. }) && tx_ctx.finished())
+    {
         tx_ctx.home.show_and_return();
     }
 }
@@ -125,8 +127,12 @@ pub fn normal_main() {
         };
 
         match handle_apdu(command, &ins, &mut tx_ctx) {
-            Ok(reply) => { let _ = reply.send(AppSW::Ok); }
-            Err(sw) => { let _ = comm.send(&[], sw); }
+            Ok(reply) => {
+                let _ = reply.send(AppSW::Ok);
+            }
+            Err(sw) => {
+                let _ = comm.send(&[], sw);
+            }
         }
         show_home_if_needed(comm, &ins, &mut tx_ctx);
     }

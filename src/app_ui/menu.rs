@@ -11,11 +11,9 @@ pub fn ui_menu_main<const N: usize>(_: &mut Comm<N>) -> NbglHomeAndSettings {
     const FERRIS: NbglGlyph =
         NbglGlyph::from_include(include_gif!("glyphs/home_nano_nbgl.png", NBGL));
 
-    NbglHomeAndSettings::new()
-        .glyph(&FERRIS)
-        .infos(
-            "SLH-DSA Signing",
-            env!("CARGO_PKG_VERSION"),
-            env!("CARGO_PKG_AUTHORS"),
-        )
+    NbglHomeAndSettings::new().glyph(&FERRIS).infos(
+        "SLH-DSA Signing",
+        env!("CARGO_PKG_VERSION"),
+        env!("CARGO_PKG_AUTHORS"),
+    )
 }

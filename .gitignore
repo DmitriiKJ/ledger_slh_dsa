@@ -27,8 +27,5 @@ ledger/
 # Build directory
 build/
 
-# Compiled helper tools
-tools/compute_auth
-
 .vscode/
 .claude/

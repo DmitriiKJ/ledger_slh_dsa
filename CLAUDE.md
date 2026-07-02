@@ -24,7 +24,7 @@ cargo ledger build nanox -- --features debug -Zunstable-options
 # Lint (cargo fmt over ./src)
 cargo fmt --check
 
-# Smoke test — runs against a real device over USB HID (pip install ledgercomm)
+# Test — runs against a real device over USB HID (pip install ledgercomm)
 python test_slh_dsa.py
 ```
 
@@ -84,8 +84,7 @@ All supported devices use NBGL:
 
 ## Tools
 
-- `test_slh_dsa.py` (repo root) — smoke test for keygen + signing over USB HID via `ledgercomm`.
-- `tools/compute_auth.c` — host-side helper (build with `cc tools/compute_auth.c -o tools/compute_auth`); `tools/get_target_id.py` maps device names to target IDs.
+- `test_slh_dsa.py` (repo root) — test for keygen + signing over USB HID via `ledgercomm`.
 
 ## Ledger AI instructions
 

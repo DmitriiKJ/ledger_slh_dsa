@@ -5,7 +5,10 @@ use ledger_device_sdk::include_gif;
 use ledger_device_sdk::io::Comm;
 use ledger_device_sdk::nbgl::{Field, NbglGlyph, NbglReview};
 
-pub fn ui_display_message<const N: usize>(comm: &mut Comm<N>, message: &[u8]) -> Result<bool, AppSW> {
+pub fn ui_display_message<const N: usize>(
+    comm: &mut Comm<N>,
+    message: &[u8],
+) -> Result<bool, AppSW> {
     let size_str = format!("{} bytes", message.len());
 
     // Show first 32 bytes as hex preview (works with any binary content).
@@ -13,8 +16,14 @@ pub fn ui_display_message<const N: usize>(comm: &mut Comm<N>, message: &[u8]) ->
     let preview_str = format!("0x{}", hex::encode(&message[..preview_len]));
 
     let my_fields = [
-        Field { name: "Size",    value: size_str.as_str() },
-        Field { name: "Message", value: preview_str.as_str() },
+        Field {
+            name: "Size",
+            value: size_str.as_str(),
+        },
+        Field {
+            name: "Message",
+            value: preview_str.as_str(),
+        },
     ];
 
     #[cfg(target_os = "apex_p")]

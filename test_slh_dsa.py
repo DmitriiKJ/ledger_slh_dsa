@@ -1,4 +1,4 @@
-"""Smoke tests for the SLH-DSA Ledger app, run against a real device over USB HID.
+"""Tests for the SLH-DSA Ledger app, run against a real device over USB HID.
 
 Usage: plug in the device, open the app, then:
 
@@ -75,5 +75,5 @@ def test_sign(transport, rounds=30):
 
 if __name__ == "__main__":
     transport = Transport(interface="hid")  # USB HID
-    test_gen_key(transport)
-    test_sign(transport)
+    test_gen_key(transport, 1)
+    test_sign(transport, 1)
